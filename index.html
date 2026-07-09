@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OptiCrop - Smart Agricultural Production Optimization Engine</title>
+  <meta name="description" content="An data-driven crop recommendation, suitability assessment, and agricultural policy planning engine powered by environmental analytics.">
+  <link rel="stylesheet" href="css/styles.css">
+  
+  <!-- Chart.js and PapaParse CDNs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+  
+  <!-- Precalculated Statistics Metadata -->
+  <script src="js/data.js"></script>
+  <!-- Application Core Script -->
+  <script src="js/app.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside>
+      <div class="brand">
+        <div class="brand-logo">🌱</div>
+        <div class="brand-name">OptiCrop</div>
+      </div>
+      
+      <ul class="nav-links">
+        <li class="nav-item">
+          <a class="nav-link active" data-tab="recommend" id="nav-recommend-tab">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+            Crop Recommendator
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-tab="assess" id="nav-assess-tab">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z" />
+            </svg>
+            Suitability Assessor
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-tab="research" id="nav-research-tab">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
+            </svg>
+            Research & Policy Hub
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-tab="dataset" id="nav-dataset-tab">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+            </svg>
+            Dataset Explorer
+          </a>
+        </li>
+      </ul>
+      
+      <div class="sidebar-footer">
+        <div>OptiCrop v1.0.0</div>
+        <div>Data-Driven Farming</div>
+      </div>
+    </aside>
+    
+    <!-- Main Dashboard Viewports -->
+    <main>
+      
+      <!-- VIEW 1: Smart Crop Recommendation (Scenario 1) -->
+      <section id="recommend-section" class="view-section">
+        <div class="view-header">
+          <h1 class="view-title">Smart Crop Recommendation</h1>
+          <p class="view-subtitle">Enter soil parameters and weather conditions below to predict the crop that yields maximum profit and growth efficiency.</p>
+        </div>
+        
+        <div class="split-layout">
+          
+          <!-- Parameters Input Form -->
+          <div class="glass-panel">
+            <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; color: #fff;">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 24px; height: 24px; color: var(--accent-primary);">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75" />
+              </svg>
+              Soil & Climate Parameters
+            </h2>
+
+            <div class="preset-section">
+              <div class="preset-title">Soil Environment Presets</div>
+              <div class="preset-btn-group">
+                <button type="button" class="preset-btn" data-values='{"n":80,"p":40,"k":40,"temp":24,"hum":82,"ph":6.5,"rain":220}'>Wet Clayey Basin</button>
+                <button type="button" class="preset-btn active" data-values='{"n":100,"p":60,"k":50,"temp":26,"hum":75,"ph":7.5,"rain":90}'>Fertile Black Soil</button>
+                <button type="button" class="preset-btn" data-values='{"n":20,"p":15,"k":20,"temp":29,"hum":45,"ph":7.2,"rain":45}'>Arid Sandy Soil</button>
+                <button type="button" class="preset-btn" data-values='{"n":20,"p":130,"k":200,"temp":22,"hum":90,"ph":5.9,"rain":110}'>Cool Hilly Region</button>
+                <button type="button" class="preset-btn" data-values='{"n":100,"p":80,"k":50,"temp":27,"hum":80,"ph":6.2,"rain":160}'>High-Nutrient Fruit Orchard</button>
+              </div>
+            </div>
+
+            <form id="recommend-form">
+              <div class="form-grid">
+                <!-- Nitrogen -->
+                <div class="form-group">
+                  <label class="form-label" for="rec-n">
+                    Nitrogen (N) <span style="font-weight: normal; color: var(--text-muted);">ratio in soil</span>
+                    <span class="val-badge" id="rec-n-badge">mg/kg</span>
+                  </label>
+                  <div class="range-container">
+                    <input type="range" id="rec-n" min="0" max="140" value="100">
+                    <input type="number" id="rec-n-num" min="0" max="140" value="100">
+                  </div>
+                </div>
+
+                <!-- Phosphorus -->
+                <div class="form-group">
+                  <label class="form-label" for="rec-p">
+                    Phosphorus (P) <span style="font-weight: normal; color: var(--text-muted);">ratio in soil</span>
+                    <span class="val-badge" id="rec-p-badge">mg/kg</span>
+                  </label>
+                  <div class="range-container">
+                    <input type="range" id="rec-p" min="5" max="145" value="60">
+                    <input type="number" id="rec-p-num" min="5" max="145" value="60">
+                  </div>
+                </div>
+
+                <!-- Potassium -->
+                <div class="form-group">
+                  <label class="form-label" for="rec-k">
+                    Potassium (K) <span style="font-weight: normal; color: var(--text-muted);">ratio in soil</span>
+                    <span class="val-badge" id="rec-k-badge">mg/kg</span>
+                  </label>
+                  <div class="range-container">
+                    <input type="range" id="rec-k" min="5" max="205" value="50">
+                    <input type="number" id="rec-k-num" min="5" max="205" value="50">
+                  </div>
+                </div>
+
+                <!-- Temperature -->
+                <div class="form-group">
+                  <label class="form-label" for="rec-temp">
+                    Temperature <span style="font-weight: normal; color: var(--text-muted);">ambient air</span>
+                    <span class="val-badge" id="rec-temp-badge">°C</span>
+                  </label>
+                  <div class="range-container">
+                    <input type="range" id="rec-temp" min="8" max="44" step="0.5" value="26">
+                    <input type="number" id="rec-temp-num" min="8" max="44" step="0.5" value="26">
+                  </div>
+                </div>
+
+                <!-- Humidity -->
+                <div class="form-group">
+                  <label class="form-label" for="rec-hum">
+                    Relative Humidity <span style="font-weight: normal; color: var(--text-muted);">atmospheric</span>
+                    <span class="val-badge" id="rec-hum-badge">%</span>
+                  </label>
+                  <div class="range-container">
+                    <input type="range" id="rec-hum" min="14" max="100" value="75">
+                    <input type="number" id="rec-hum-num" min="14" max="100" value="75">
+                  </div>
+                </div>
+
+                <!-- pH -->
+                <div class="form-group">
+                  <label class="form-label" for="rec-ph">
+                    Soil pH <span style="font-weight: normal; color: var(--text-muted);">acidity/alkalinity</span>
+                    <span class="val-badge" id="rec-ph-badge">pH</span>
+                  </label>
+                  <div class="range-container">
+                    <input type="range" id="rec-ph" min="3.5" max="10" step="0.1" value="7.5">
+                    <input type="number" id="rec-ph-num" min="3.5" max="10" step="0.1" value="7.5">
+                  </div>
+                </div>
+
+                <!-- Rainfall -->
+                <div class="form-group">
+                  <label class="form-label" for="rec-rain">
+                    Average Rainfall <span style="font-weight: normal; color: var(--text-muted);">annual forecast</span>
+                    <span class="val-badge" id="rec-rain-badge">mm</span>
+                  </label>
+                  <div class="range-container">
+                    <input type="range" id="rec-rain" min="20" max="300" value="90">
+                    <input type="number" id="rec-rain-num" min="20" max="300" value="90">
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-primary" id="btn-recommend">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width: 18px; height: 18px;">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 0 1-8.22-.07m0 0a6 6 0 0 1-.07-8.23m8.29 8.3 4.25 4.25M17.25 10.5a6.75 6.75 0 1 1-13.5 0 6.75 6.75 0 0 1 13.5 0Z" />
+                </svg>
+                Generate Recommendations
+              </button>
+            </form>
+          </div>
+
+          <!-- Results Panel -->
+          <div class="glass-panel">
+            <div id="rec-placeholder" class="result-placeholder">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+              </svg>
+              <h3>Awaiting Input</h3>
+              <p style="font-size: 0.9rem; margin-top: 0.5rem; max-width: 320px;">Provide soil and weather conditions on the left, then click recommend to view predictions.</p>
+            </div>
+
+            <div id="rec-results" class="results-card hidden">
+              <h2 style="font-size: 1.25rem; font-weight: 700; color: #fff;">Predictions & Match Probability</h2>
+              
+              <!-- Match List -->
+              <div id="rec-list" style="display: flex; flex-direction: column; gap: 0.75rem;">
+                <!-- Filled dynamically -->
+              </div>
+              
+              <!-- Detailed Selected Crop Card -->
+              <div id="rec-crop-detail">
+                <!-- Filled dynamically -->
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+
+      <!-- VIEW 2: Crop Suitability & Environmental Assessment (Scenario 2) -->
+      <section id="assess-section" class="view-section hidden">
+        <div class="view-header">
+          <h1 class="view-title">Crop Suitability & Environmental Assessment</h1>
+          <p class="view-subtitle">Select a target crop and supply soil and environmental criteria. The system calculates compatibility indexes and delivers custom corrective guidelines.</p>
+        </div>
+
+        <div class="split-layout">
+          
+          <!-- Assessment Settings Form -->
+          <div class="glass-panel">
+            <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; color: #fff;">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 24px; height: 24px; color: var(--accent-primary);">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z" />
+              </svg>
+              Target Crop & Environment Conditions
+            </h2>
+
+            <form id="assess-form">
+              <div class="form-group" style="margin-bottom: 2rem;">
+                <label class="form-label" for="assess-crop-select" style="font-size: 1rem; color: #fff; margin-bottom: 0.5rem;">Select Target Crop</label>
+                <select id="assess-crop-select" required>
+                  <option value="" disabled selected>-- Select a Crop --</option>
+                </select>
+              </div>
+
+              <div class="preset-section">
+                <div class="preset-title">Test Environment Profiles</div>
+                <div class="preset-btn-group">
+                  <button type="button" class="preset-btn" data-values='{"n":80,"p":40,"k":40,"temp":24,"hum":82,"ph":6.5,"rain":220}'>Wet Clayey Basin</button>
+                  <button type="button" class="preset-btn" data-values='{"n":100,"p":60,"k":50,"temp":26,"hum":75,"ph":7.5,"rain":90}'>Fertile Black Soil</button>
+                  <button type="button" class="preset-btn" data-values='{"n":20,"p":15,"k":20,"temp":29,"hum":45,"ph":7.2,"rain":45}'>Arid Sandy Soil</button>
+                  <button type="button" class="preset-btn" data-values='{"n":20,"p":130,"k":200,"temp":22,"hum":90,"ph":5.9,"rain":110}'>Cool Hilly Region</button>
+                  <button type="button" class="preset-btn" data-values='{"n":100,"p":80,"k":50,"temp":27,"hum":80,"ph":6.2,"rain":160}'>High-Nutrient Fruit Orchard</button>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <!-- Nitrogen -->
+                <div class="form-group">
+                  <label class="form-label" for="assess-n">Nitrogen (N) <span class="val-badge">mg/kg</span></label>
+                  <div class="range-container">
+                    <input type="range" id="assess-n" min="0" max="140" value="70">
+                    <input type="number" id="assess-n-num" min="0" max="140" value="70">
+                  </div>
+                </div>
+
+                <!-- Phosphorus -->
+                <div class="form-group">
+                  <label class="form-label" for="assess-p">Phosphorus (P) <span class="val-badge">mg/kg</span></label>
+                  <div class="range-container">
+                    <input type="range" id="assess-p" min="5" max="145" value="50">
+                    <input type="number" id="assess-p-num" min="5" max="145" value="50">
+                  </div>
+                </div>
+
+                <!-- Potassium -->
+                <div class="form-group">
+                  <label class="form-label" for="assess-k">Potassium (K) <span class="val-badge">mg/kg</span></label>
+                  <div class="range-container">
+                    <input type="range" id="assess-k" min="5" max="205" value="40">
+                    <input type="number" id="assess-k-num" min="5" max="205" value="40">
+                  </div>
+                </div>
+
+                <!-- Temperature -->
+                <div class="form-group">
+                  <label class="form-label" for="assess-temp">Temperature <span class="val-badge">°C</span></label>
+                  <div class="range-container">
+                    <input type="range" id="assess-temp" min="8" max="44" step="0.5" value="25">
+                    <input type="number" id="assess-temp-num" min="8" max="44" step="0.5" value="25">
+                  </div>
+                </div>
+
+                <!-- Humidity -->
+                <div class="form-group">
+                  <label class="form-label" for="assess-hum">Humidity <span class="val-badge">%</span></label>
+                  <div class="range-container">
+                    <input type="range" id="assess-hum" min="14" max="100" value="65">
+                    <input type="number" id="assess-hum-num" min="14" max="100" value="65">
+                  </div>
+                </div>
+
+                <!-- pH -->
+                <div class="form-group">
+                  <label class="form-label" for="assess-ph">Soil pH <span class="val-badge">pH</span></label>
+                  <div class="range-container">
+                    <input type="range" id="assess-ph" min="3.5" max="10" step="0.1" value="6.5">
+                    <input type="number" id="assess-ph-num" min="3.5" max="10" step="0.1" value="6.5">
+                  </div>
+                </div>
+
+                <!-- Rainfall -->
+                <div class="form-group">
+                  <label class="form-label" for="assess-rain">Rainfall <span class="val-badge">mm</span></label>
+                  <div class="range-container">
+                    <input type="range" id="assess-rain" min="20" max="300" value="100">
+                    <input type="number" id="assess-rain-num" min="20" max="300" value="100">
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width: 18px; height: 18px;">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                </svg>
+                Run Assessment
+              </button>
+            </form>
+          </div>
+
+          <!-- Assessment Results -->
+          <div class="glass-panel">
+            <div id="assess-placeholder" class="result-placeholder">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+              </svg>
+              <h3>No Crop Selected</h3>
+              <p style="font-size: 0.9rem; margin-top: 0.5rem; max-width: 320px;">Select a crop and input properties on the left, then run the assessment to view analysis.</p>
+            </div>
+
+            <div id="assess-results" class="results-card hidden">
+              <!-- Crop Header -->
+              <div id="assess-crop-name" style="display: flex; align-items: center; border-bottom: 1px solid var(--panel-border); padding-bottom: 1.25rem;">
+                <!-- Dynamic crop info -->
+              </div>
+              
+              <!-- Compatibility Circle and stats -->
+              <div style="display: grid; grid-template-columns: 140px 1fr; gap: 1.5rem; align-items: center;">
+                <div style="width: 130px; height: 130px; border-radius: 50%; border: 6px solid rgba(255, 255, 255, 0.05); display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                  <span id="assess-score-value" style="font-size: 2.25rem; font-weight: 800; line-height: 1;">--</span>
+                  <span id="assess-score-label" style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; margin-top: 0.25rem;">Match</span>
+                </div>
+                <div>
+                  <h4 style="color:#fff; font-size: 1.05rem; margin-bottom: 0.25rem; font-weight: 700;">Suitability Analysis</h4>
+                  <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5;">This score indicates how well the soil profile matches the historical averages of successfully grown crops in standard conditions.</p>
+                </div>
+              </div>
+
+              <!-- Parameter breakdown table -->
+              <div id="assess-param-list" class="param-check-list">
+                <!-- Filled dynamically -->
+              </div>
+
+              <!-- Actionable Agronomic Advice -->
+              <div id="assess-advice-box" class="advice-box hidden" style="background: rgba(245, 158, 11, 0.02); border-color: rgba(245, 158, 11, 0.15);">
+                <div class="advice-title" style="color: var(--warning);">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 20px; height: 20px;">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
+                  </svg>
+                  Corrective Actions & Soil Adjustments
+                </div>
+                <ul id="assess-advice-list" class="advice-content" style="padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem;">
+                  <!-- Filled dynamically -->
+                </ul>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+
+      <!-- VIEW 3: Agricultural Research & Policy (Scenario 3) -->
+      <section id="research-section" class="view-section hidden">
+        <div class="view-header">
+          <h1 class="view-title">Agricultural Research & Policy Hub</h1>
+          <p class="view-subtitle">Examine correlations, view multi-dimensional crop distribution scatter plots, and build custom policy guidelines based on regional averages.</p>
+        </div>
+
+        <div class="research-grid">
+          
+          <!-- Column 1: Core Charts -->
+          <div style="display: flex; flex-direction: column; gap: 2rem;">
+            
+            <!-- Scatter Plot Box -->
+            <div class="glass-panel" style="margin-bottom: 0;">
+              <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; color: #fff;">Crop Environmental Cluster Analysis</h2>
+              
+              <div class="chart-controls">
+                <div class="chart-control-group">
+                  <label for="research-x">Horizontal Axis (X)</label>
+                  <select id="research-x"></select>
+                </div>
+                <div class="chart-control-group">
+                  <label for="research-y">Vertical Axis (Y)</label>
+                  <select id="research-y"></select>
+                </div>
+              </div>
+
+              <div class="chart-container" style="height: 380px;">
+                <canvas id="research-scatter-canvas"></canvas>
+              </div>
+            </div>
+
+            <!-- Bar Chart Comparison -->
+            <div class="glass-panel" style="margin-bottom: 0;">
+              <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; color: #fff;">Inter-Crop Ideal Averages Comparison</h2>
+              
+              <div class="chart-controls">
+                <div class="chart-control-group" style="max-width: 300px;">
+                  <label for="research-bar-param">Select Parameter</label>
+                  <select id="research-bar-param"></select>
+                </div>
+              </div>
+
+              <div class="chart-container" style="height: 320px;">
+                <canvas id="research-bar-canvas"></canvas>
+              </div>
+            </div>
+
+            <!-- Heatmap Section -->
+            <div class="glass-panel" style="margin-bottom: 0;">
+              <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; color: #fff;">Feature Correlation Matrix (Pearson)</h2>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">Shows linear relationships between environmental attributes. Darker green indicates strong positive correlation, darker red indicates strong negative correlation.</p>
+              
+              <div id="correlation-matrix-container" class="table-wrapper" style="max-height: none;">
+                <!-- Built dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: Regional Policy Briefs -->
+          <div>
+            <div class="glass-panel policy-card" style="height: 100%; margin-bottom: 0;">
+              <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.25rem; color: #fff;">Regional Policy Maker</h2>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">Input average statistics for an agricultural zone to generate custom agronomic policies, water management plans, and crop rotation layouts.</p>
+              
+              <form id="policy-form" style="margin-bottom: 2rem; border-bottom: 1px solid var(--panel-border); padding-bottom: 1.5rem;">
+                <div class="preset-section">
+                  <div class="preset-title">Select Region Archetype</div>
+                  <div class="preset-btn-group" style="gap: 0.5rem;">
+                    <button type="button" class="preset-btn" data-values='{"n":30,"p":40,"k":30,"temp":33,"hum":40,"ph":7.8,"rain":50}'>Arid Zone</button>
+                    <button type="button" class="preset-btn" data-values='{"n":90,"p":50,"k":45,"temp":27,"hum":82,"ph":6.1,"rain":210}'>Monsoon Delta</button>
+                    <button type="button" class="preset-btn active" data-values='{"n":60,"p":55,"k":50,"temp":25,"hum":68,"ph":6.8,"rain":100}'>Balanced Mid-Plains</button>
+                  </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                  <!-- N -->
+                  <div class="form-group">
+                    <label class="form-label" for="pol-n">Average Soil Nitrogen <span class="val-badge">mg/kg</span></label>
+                    <div class="range-container">
+                      <input type="range" id="pol-n" min="5" max="140" value="60">
+                      <input type="number" id="pol-n-num" min="5" max="140" value="60" style="width:65px;">
+                    </div>
+                  </div>
+                  <!-- P -->
+                  <div class="form-group">
+                    <label class="form-label" for="pol-p">Average Soil Phosphorus <span class="val-badge">mg/kg</span></label>
+                    <div class="range-container">
+                      <input type="range" id="pol-p" min="5" max="145" value="55">
+                      <input type="number" id="pol-p-num" min="5" max="145" value="55" style="width:65px;">
+                    </div>
+                  </div>
+                  <!-- K -->
+                  <div class="form-group">
+                    <label class="form-label" for="pol-k">Average Soil Potassium <span class="val-badge">mg/kg</span></label>
+                    <div class="range-container">
+                      <input type="range" id="pol-k" min="5" max="205" value="50">
+                      <input type="number" id="pol-k-num" min="5" max="205" value="50" style="width:65px;">
+                    </div>
+                  </div>
+                  <!-- Temp -->
+                  <div class="form-group">
+                    <label class="form-label" for="pol-temp">Annual Mean Temp <span class="val-badge">°C</span></label>
+                    <div class="range-container">
+                      <input type="range" id="pol-temp" min="8" max="44" step="0.5" value="25">
+                      <input type="number" id="pol-temp-num" min="8" max="44" step="0.5" value="25" style="width:65px;">
+                    </div>
+                  </div>
+                  <!-- Hum -->
+                  <div class="form-group">
+                    <label class="form-label" for="pol-hum">Average Humidity <span class="val-badge">%</span></label>
+                    <div class="range-container">
+                      <input type="range" id="pol-hum" min="14" max="100" value="68">
+                      <input type="number" id="pol-hum-num" min="14" max="100" value="68" style="width:65px;">
+                    </div>
+                  </div>
+                  <!-- pH -->
+                  <div class="form-group">
+                    <label class="form-label" for="pol-ph">Average Soil pH <span class="val-badge">pH</span></label>
+                    <div class="range-container">
+                      <input type="range" id="pol-ph" min="3.5" max="10" step="0.1" value="6.8">
+                      <input type="number" id="pol-ph-num" min="3.5" max="10" step="0.1" value="6.8" style="width:65px;">
+                    </div>
+                  </div>
+                  <!-- Rain -->
+                  <div class="form-group">
+                    <label class="form-label" for="pol-rain">Average Annual Rainfall <span class="val-badge">mm</span></label>
+                    <div class="range-container">
+                      <input type="range" id="pol-rain" min="20" max="300" value="100">
+                      <input type="number" id="pol-rain-num" min="20" max="300" value="100" style="width:65px;">
+                    </div>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn-primary" style="margin-top: 1.5rem; width: 100%; justify-content: center;">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width: 18px; height: 18px;">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                  </svg>
+                  Compile Policy Brief
+                </button>
+              </form>
+
+              <div id="policy-placeholder" class="result-placeholder" style="min-height: 250px;">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:40px; height:40px;">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                </svg>
+                <h3 style="font-size:1.05rem;">Awaiting Regional Parameters</h3>
+              </div>
+
+              <div id="policy-report" class="brief-container hidden">
+                <div>
+                  <div class="brief-section-title">1. Executive Summary</div>
+                  <div class="brief-body" id="policy-exec-summary"></div>
+                </div>
+                <div>
+                  <div class="brief-section-title">2. Top Matching Crop Priorities</div>
+                  <div class="brief-body" id="policy-crop-ranking"></div>
+                </div>
+                <div>
+                  <div class="brief-section-title">3. Actionable Agronomic Proposals</div>
+                  <ul class="brief-body" id="policy-strategy-list" style="padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.25rem;"></ul>
+                </div>
+                <div>
+                  <div class="brief-section-title">4. Governance & Subsidization Mandate</div>
+                  <ul class="brief-body" id="policy-gov-list" style="padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.25rem;"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- VIEW 4: Dataset Explorer (Bonus) -->
+      <section id="dataset-section" class="view-section hidden">
+        <div class="view-header">
+          <h1 class="view-title">Raw Crop Dataset Explorer</h1>
+          <p class="view-subtitle">Search, filter, and inspect the underlying raw database records used to train and calibrate the crop profiles (~2,200 rows).</p>
+        </div>
+
+        <div class="glass-panel">
+          <div class="table-controls">
+            <input type="text" id="table-search" class="search-input" placeholder="Search by crop, N, P, K, pH...">
+            <div id="table-count" class="table-stats">Loading records...</div>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Crop</th>
+                  <th>Nitrogen (N)</th>
+                  <th>Phosphorus (P)</th>
+                  <th>Potassium (K)</th>
+                  <th>Temperature (°C)</th>
+                  <th>Humidity (%)</th>
+                  <th>Soil pH</th>
+                  <th>Rainfall (mm)</th>
+                </tr>
+              </thead>
+              <tbody id="table-body">
+                <!-- Dynamically filled -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>
